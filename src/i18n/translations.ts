@@ -328,7 +328,7 @@ const en = {
       {
         title: 'Meta Pixel and advertising',
         text: [
-          'We use the Meta Pixel, a tool from Meta, the company behind Facebook and Instagram. It uses cookies and tells Meta which pages you visit, what you click, and technical details such as your IP address, browser and device.',
+          'We use the Meta Pixel, a tool from Meta, the company behind Facebook and Instagram. It uses cookies and tells Meta which pages you visit, what you click, whether you send a quote request, and technical details such as your IP address, browser and device.',
           'If you fill in the quote form, the pixel may also send Meta details such as your name, email and phone. They are scrambled (hashed) first, and Meta uses them to match your visit to a Facebook or Instagram account.',
           'We use this to measure our ads and show them to people who may be interested. Meta also uses the information under its own privacy policy.',
         ],
@@ -685,7 +685,7 @@ const ar: Translation = {
       {
         title: 'بيكسل ميتا والإعلانات',
         text: [
-          'نستخدم بيكسل ميتا (Meta Pixel)، وهو أداة من شركة ميتا المالكة لفيسبوك وإنستجرام. يستخدم البيكسل ملفات تعريف الارتباط (الكوكيز)، ويُبلغ ميتا بالصفحات التي تزورها وما تضغط عليه، وببيانات تقنية مثل عنوان IP ونوع المتصفح والجهاز.',
+          'نستخدم بيكسل ميتا (Meta Pixel)، وهو أداة من شركة ميتا المالكة لفيسبوك وإنستجرام. يستخدم البيكسل ملفات تعريف الارتباط (الكوكيز)، ويُبلغ ميتا بالصفحات التي تزورها وما تضغط عليه وما إذا أرسلت طلب عرض سعر، وببيانات تقنية مثل عنوان IP ونوع المتصفح والجهاز.',
           'إذا ملأت نموذج عرض السعر، فقد يرسل البيكسل إلى ميتا أيضًا بيانات مثل اسمك وبريدك الإلكتروني ورقم هاتفك. تُحوَّل هذه البيانات أولًا إلى رموز مشفّرة (Hashing)، وتستخدمها ميتا لربط زيارتك بحساب على فيسبوك أو إنستجرام.',
           'نستخدم ذلك لقياس نتائج إعلاناتنا وعرضها على من قد يهتم بها. وتستخدم ميتا هذه المعلومات أيضًا وفقًا لسياسة الخصوصية الخاصة بها.',
         ],
