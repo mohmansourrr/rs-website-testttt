@@ -45,3 +45,11 @@ export function initMetaPixel() {
   fbq('init', META_PIXEL_ID)
   fbq('track', 'PageView')
 }
+
+/**
+ * Records a delivered enquiry as Meta's standard Lead event. Sends none of the
+ * enquiry itself. Does nothing where the pixel is not running.
+ */
+export function trackLead() {
+  window.fbq?.('track', 'Lead')
+}

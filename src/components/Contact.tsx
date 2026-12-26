@@ -3,6 +3,7 @@ import { Send, CheckCircle2, AlertTriangle, Phone, Mail, MapPin, MessageCircle }
 import { useLang } from '../i18n/LanguageContext'
 import { SITE } from '../data/site'
 import { privacyPath } from '../data/paths'
+import { trackLead } from '../lib/metaPixel'
 
 interface FormState {
   name: string
@@ -106,7 +107,10 @@ export default function Contact() {
       setForm(EMPTY)
     } catch {
       setStatus('error')
+      return
     }
+    /* Outside the try: a tracking fault must never read as a failed enquiry. */
+    trackLead()
   }
 
   return (
