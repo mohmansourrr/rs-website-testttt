@@ -4,7 +4,8 @@
  * Vite emits dist/index.html as an empty shell; this fills it in with markup
  * rendered from the same components the browser runs, so a crawler reads the
  * whole page without executing JavaScript. English is written to /, Arabic to
- * /ar/, and each declares the other via hreflang.
+ * /ar/, the privacy notice to /privacy/ and /ar/privacy/, and each page declares
+ * its other language via hreflang.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -36,6 +37,26 @@ const PAGES = [
       'أر.أس لصناعه الاستانلس — مركز متخصص في معالجة وتجهيز وتوريد الاستانلس ستيل في مصر: ألواح ولفائف ومواسير وأنابيب وقضبان وزوايا. التقطيع والقص الطولي والتلميع والتشطيب منذ ٢٠٠٧.',
     ogLocale: 'ar_EG',
   },
+  {
+    lang: 'en',
+    page: 'privacy',
+    out: 'dist/privacy/index.html',
+    url: `${SITE}/privacy/`,
+    title: 'Privacy Notice | RS for Stainless Industrial Co.',
+    description:
+      'What information rsstainless.com collects, why, and who receives it, including the quote form and the Meta Pixel.',
+    ogLocale: 'en_EG',
+  },
+  {
+    lang: 'ar',
+    page: 'privacy',
+    out: 'dist/ar/privacy/index.html',
+    url: `${SITE}/ar/privacy/`,
+    title: 'إشعار الخصوصية | أر.أس لصناعه الاستانلس',
+    description:
+      'المعلومات التي يجمعها موقع rsstainless.com وسبب جمعها والجهات التي تصل إليها، ومنها نموذج عرض السعر وبيكسل ميتا.',
+    ogLocale: 'ar_EG',
+  },
 ]
 
 const shell = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
@@ -45,7 +66,7 @@ const swap = (html, pattern, replacement) =>
   pattern.test(html) ? html.replace(pattern, replacement) : html
 
 for (const page of PAGES) {
-  const { html: body, dir } = render(page.lang)
+  const { html: body, dir } = render(page.lang, page.page ?? 'home')
   let out = shell
 
   // The document's own language, which is also what the client hydrates from.
@@ -85,10 +106,11 @@ for (const page of PAGES) {
   )
 
   // Each language points at the other, so neither is treated as duplicate.
+  const path = page.page ? `${page.page}/` : ''
   const alternates = [
-    `    <link rel="alternate" hreflang="en" href="${SITE}/" />`,
-    `    <link rel="alternate" hreflang="ar" href="${SITE}/ar/" />`,
-    `    <link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
+    `    <link rel="alternate" hreflang="en" href="${SITE}/${path}" />`,
+    `    <link rel="alternate" hreflang="ar" href="${SITE}/ar/${path}" />`,
+    `    <link rel="alternate" hreflang="x-default" href="${SITE}/${path}" />`,
   ].join('\n')
   out = out.replace('  </head>', `${alternates}\n  </head>`)
 
@@ -107,5 +129,5 @@ for (const page of PAGES) {
     .replace(/<[^>]+>/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length
-  console.log(`${page.out.padEnd(22)} ${page.lang}  dir=${dir}  ${words} words  ${(out.length / 1024).toFixed(0)} KB`)
+  console.log(`${page.out.padEnd(28)} ${page.lang}  dir=${dir}  ${words} words  ${(out.length / 1024).toFixed(0)} KB`)
 }

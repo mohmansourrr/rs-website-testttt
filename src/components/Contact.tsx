@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ChangeEvent } from 'react'
 import { Send, CheckCircle2, AlertTriangle, Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext'
 import { SITE } from '../data/site'
+import { privacyPath } from '../data/paths'
 
 interface FormState {
   name: string
@@ -17,7 +18,7 @@ const EMPTY: FormState = { name: '', company: '', email: '', phone: '', product:
 type Status = 'idle' | 'sending' | 'emailed' | 'whatsapp' | 'error'
 
 export default function Contact() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [form, setForm] = useState<FormState>(EMPTY)
   const [status, setStatus] = useState<Status>('idle')
   /* Honeypot: hidden from people, commonly filled by bots. */
@@ -316,7 +317,16 @@ export default function Contact() {
                 </button>
 
                 <p className="text-[12px] text-muted-light text-center">
-                  {t.contact.disclaimer}
+                  {t.contact.disclaimer}{' '}
+                  {/* New tab, so a half-written enquiry is not lost. */}
+                  <a
+                    href={privacyPath(lang)}
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold text-rust-700 underline underline-offset-4 hover:text-ink"
+                  >
+                    {t.privacy.link}
+                  </a>
                 </p>
               </form>
             )}
