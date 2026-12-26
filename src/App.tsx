@@ -13,6 +13,8 @@ import WhyChooseUs from './components/WhyChooseUs'
 import Branches from './components/Branches'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Privacy from './components/Privacy'
+import type { Page } from './data/paths'
 
 function Site() {
   const { lang } = useLang()
@@ -71,10 +73,16 @@ function Site() {
   )
 }
 
-export default function App({ initialLang }: { initialLang?: Lang }) {
+export default function App({
+  initialLang,
+  page = 'home',
+}: {
+  initialLang?: Lang
+  page?: Page
+}) {
   return (
     <LanguageProvider initialLang={initialLang}>
-      <Site />
+      {page === 'privacy' ? <Privacy /> : <Site />}
     </LanguageProvider>
   )
 }

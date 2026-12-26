@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext'
 import { SITE } from '../data/site'
+import { privacyPath } from '../data/paths'
 import Logo from './Logo'
 
 /** X logo — lucide still ships the old Twitter bird, which is off-brand now. */
@@ -20,7 +21,7 @@ function XLogo({ size = 15, className }: { size?: number; className?: string }) 
 }
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const year = new Date().getFullYear()
 
   const go = (href: string) =>
@@ -154,6 +155,12 @@ export default function Footer() {
           <p className="text-[12px] text-muted-dark text-center">
             © {year} RS for Stainless Industrial Co. {t.footer.rights}
           </p>
+          <a
+            href={privacyPath(lang)}
+            className="inline-flex min-h-[44px] items-center text-[12px] text-muted-dark underline underline-offset-4 transition-colors hover:text-cream"
+          >
+            {t.privacy.link}
+          </a>
           <p className="text-[11px] font-bold uppercase tracking-wider text-rust-400 text-center">
             {t.footer.strap}
           </p>

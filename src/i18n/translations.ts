@@ -311,6 +311,49 @@ const en = {
     emailTitle: 'Email',
   },
 
+  privacy: {
+    title: 'Privacy Notice',
+    link: 'Privacy Notice',
+    intro:
+      'This notice explains what information rsstainless.com collects, why, and who receives it. The site is run by RS for Stainless Industrial Co., Egypt.',
+    sections: [
+      {
+        title: 'When you send us a request',
+        text: [
+          'The quote form asks for your name, email, phone and message. You can also add your company and the product you need. We use these details to answer you and prepare your quote.',
+          'Your request reaches our inbox through Web3Forms, which processes the form, and Zoho, which provides our email. Both may keep a copy.',
+          'If you contact us on WhatsApp, WhatsApp also handles your message under its own privacy policy.',
+        ],
+      },
+      {
+        title: 'Meta Pixel and advertising',
+        text: [
+          'We use the Meta Pixel, a tool from Meta, the company behind Facebook and Instagram. It uses cookies and tells Meta which pages you visit, what you click, and technical details such as your IP address, browser and device.',
+          'If you fill in the quote form, the pixel may also send Meta details such as your name, email and phone. They are scrambled (hashed) first, and Meta uses them to match your visit to a Facebook or Instagram account.',
+          'We use this to measure our ads and show them to people who may be interested. Meta also uses the information under its own privacy policy.',
+        ],
+      },
+      {
+        title: 'Other services',
+        text: [
+          'The site is hosted by GitHub and loads its fonts from Google. If you press play on the factory video, it loads from YouTube. Each of these services receives your IP address and basic browser details.',
+          'If you change the language, your choice is saved in your own browser.',
+        ],
+      },
+      {
+        title: 'Your choices',
+        text: [
+          'You can block or delete cookies in your browser, and the site will still work. In your Facebook or Instagram settings, you can also control how Meta uses your activity from other websites.',
+          'If you prefer not to use the form, you can call us instead.',
+          'To see, correct or delete the details you have sent us, or to ask about this notice, email us:',
+        ],
+      },
+    ],
+    updated: 'Last updated: 26 December 2026',
+    metaLink: 'Meta privacy policy',
+    back: 'Back to the website',
+  },
+
   footer: {
     tagline: "Egypt's full-service stainless steel processing and supply centre. Trusted by industry since 2007.",
     navTitle: 'Navigation',
@@ -623,6 +666,49 @@ const ar: Translation = {
     whatsappText: 'أسرع وسيلة للوصول إلى فريق المبيعات',
     officeTitle: 'المقر الرئيسي',
     emailTitle: 'البريد الإلكتروني',
+  },
+
+  privacy: {
+    title: 'إشعار الخصوصية',
+    link: 'إشعار الخصوصية',
+    intro:
+      'يوضح هذا الإشعار المعلومات التي يجمعها موقع rsstainless.com، وسبب جمعها، والجهات التي تصل إليها. تدير الموقع شركة أر.أس لصناعه الاستانلس، مصر.',
+    sections: [
+      {
+        title: 'عند إرسال طلب إلينا',
+        text: [
+          'يطلب نموذج عرض السعر اسمك وبريدك الإلكتروني ورقم هاتفك ورسالتك، ويمكنك أيضًا إضافة اسم شركتك والمنتج المطلوب. نستخدم هذه البيانات للرد عليك وإعداد عرض السعر.',
+          'يصل طلبك إلى بريدنا عن طريق خدمة Web3Forms التي تعالج النموذج، وخدمة Zoho التي توفر بريدنا الإلكتروني. وقد تحتفظ كل منهما بنسخة منه.',
+          'إذا تواصلت معنا عبر واتساب، فإن واتساب يتعامل أيضًا مع رسالتك وفقًا لسياسة الخصوصية الخاصة به.',
+        ],
+      },
+      {
+        title: 'بيكسل ميتا والإعلانات',
+        text: [
+          'نستخدم بيكسل ميتا (Meta Pixel)، وهو أداة من شركة ميتا المالكة لفيسبوك وإنستجرام. يستخدم البيكسل ملفات تعريف الارتباط (الكوكيز)، ويُبلغ ميتا بالصفحات التي تزورها وما تضغط عليه، وببيانات تقنية مثل عنوان IP ونوع المتصفح والجهاز.',
+          'إذا ملأت نموذج عرض السعر، فقد يرسل البيكسل إلى ميتا أيضًا بيانات مثل اسمك وبريدك الإلكتروني ورقم هاتفك. تُحوَّل هذه البيانات أولًا إلى رموز مشفّرة (Hashing)، وتستخدمها ميتا لربط زيارتك بحساب على فيسبوك أو إنستجرام.',
+          'نستخدم ذلك لقياس نتائج إعلاناتنا وعرضها على من قد يهتم بها. وتستخدم ميتا هذه المعلومات أيضًا وفقًا لسياسة الخصوصية الخاصة بها.',
+        ],
+      },
+      {
+        title: 'خدمات أخرى',
+        text: [
+          'تستضيف GitHub هذا الموقع، وتُحمَّل خطوطه من Google. وإذا شغّلت فيديو المصنع، فإنه يُحمَّل من YouTube. تتلقى كل خدمة من هذه الخدمات عنوان IP الخاص بك وبيانات أساسية عن متصفحك.',
+          'إذا غيّرت لغة الموقع، يُحفظ اختيارك في متصفحك.',
+        ],
+      },
+      {
+        title: 'اختياراتك',
+        text: [
+          'يمكنك حظر ملفات تعريف الارتباط أو حذفها من متصفحك، وسيظل الموقع يعمل. ويمكنك أيضًا من إعدادات فيسبوك أو إنستجرام التحكم في كيفية استخدام ميتا لنشاطك على المواقع الأخرى.',
+          'إذا كنت تفضل عدم استخدام النموذج، يمكنك الاتصال بنا هاتفيًا.',
+          'للاطلاع على البيانات التي أرسلتها إلينا أو تصحيحها أو حذفها، أو للاستفسار عن هذا الإشعار، راسلنا على:',
+        ],
+      },
+    ],
+    updated: 'آخر تحديث: ٢٦ ديسمبر ٢٠٢٦',
+    metaLink: 'سياسة خصوصية ميتا',
+    back: 'العودة إلى الموقع',
   },
 
   footer: {

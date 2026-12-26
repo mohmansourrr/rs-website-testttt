@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
+import { pageFromPath } from './data/paths'
 import { initMetaPixel } from './lib/metaPixel'
 import type { Lang } from './i18n/translations'
 
@@ -12,7 +13,7 @@ const root = document.getElementById('root')!
 const served = document.documentElement.lang === 'ar' ? 'ar' : 'en'
 const tree = (
   <StrictMode>
-    <App initialLang={served as Lang} />
+    <App initialLang={served as Lang} page={pageFromPath(window.location.pathname)} />
   </StrictMode>
 )
 
