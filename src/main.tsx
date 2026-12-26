@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
+import { initMetaPixel } from './lib/metaPixel'
 import type { Lang } from './i18n/translations'
 
 const root = document.getElementById('root')!
@@ -23,3 +24,5 @@ if (root.hasChildNodes()) {
 } else {
   createRoot(root).render(tree)
 }
+
+initMetaPixel()
