@@ -48,6 +48,12 @@ export const PRIMARY = SITE.branches[0]
 /** YouTube id for the factory video (https://youtu.be/eFYI73XWoeM). */
 export const VIDEO_ID = 'eFYI73XWoeM'
 
+/**
+ * Meta Pixel ("R.S. Website" in Events Manager). Public by design.
+ * Empty means no tracking code is loaded.
+ */
+export const META_PIXEL_ID: string = ''
+
 /** Vite base path, so assets resolve correctly on GitHub Pages. */
 export const asset = (file: string) =>
   `${import.meta.env.BASE_URL}${file.replace(/^\//, '')}`
